@@ -5,7 +5,7 @@
     var av = ctx.av, S = CM.sessao(av.id), N = av.itens.length;
     if (S.pos >= N) { S.pos = N - 1; }
     var html = '<div class="qz"><header class="qz-cab"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a><p class="qz-nome">' + av.nome + '</p><div class="cab-dir">' + CM.botaoCalmo() + '<a class="link" href="#/teste/' + av.id + '">Parar</a></div></header>' +
-      '<main id="conteudo" class="qz-m"><h1 class="so-voz">' + av.nome + '</h1>' + CM.refsCaixa(av, S.pos === 0 && !CM.respondidas(av) && window.matchMedia('(min-width: 761px) and (min-height: 740px)').matches, true) +
+      '<main id="conteudo" class="qz-m"><h1 class="so-voz">' + av.nome + '</h1>' + CM.refsCaixa(av, false, true) +
       '<div class="prog"><div class="prog-t"><span data-n></span><span data-min></span></div><div class="prog-l" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-label="Progresso"><span class="prog-f"></span><span class="prog-p">' + CM.pedrinha(1.4) + '</span>' + [1, 2, 3, 4].map(function (i) { return '<i style="left:' + i * 20 + '%"></i>'; }).join('') + '</div><p class="prog-a" data-a></p></div>' +
       '<form class="qz-f"><div class="qz-g" role="radiogroup" aria-labelledby="qz-i qz-p"><div class="qz-q"><p class="qz-i" id="qz-i">' + av.instrucao + '</p><h2 class="qz-p" id="qz-p"></h2></div><div class="ops">' +
       CM.escala.map(function (t, i) { return '<label class="op"><input type="radio" name="r" value="' + i + '"><span class="op-s">' + CM.pedraOpcao(i, i * 1.9 + .4) + '</span><span class="op-t">' + t + '</span></label>'; }).join('') + '</div></div>' +

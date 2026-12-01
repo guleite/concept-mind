@@ -9,7 +9,7 @@
       '<div class="botoes"><a class="btn btn-g" href="#/teste/' + av.id + '/perguntas">' + cta + '</a>' + (meio ? '<button type="button" class="btn btn-g btn-v" data-zerar>Recomeçar</button>' : '') + '</div>' +
       (meio ? '<p class="apr-n">Você já respondeu ' + feitas + ' de ' + total + ' perguntas.</p>' : '') + '</div>' +
       '<figure class="foto apr-foto"><img src="assets/img/' + av.foto + '.webp" width="1100" height="1370" alt="' + av.alt + '"></figure></div></section>' +
-      '<section class="apr-r"><div class="miolo">' + CM.refsCaixa(av, true) + '</div></section>' +
+      '<section class="apr-r"><div class="miolo">' + CM.refsCaixa(av, false) + '</div></section>' +
       '<section class="sec apr-s" aria-labelledby="h-o" data-rev><div class="miolo apr-2"><h2 id="h-o">O que o teste pergunta</h2><ol class="partes">' + av.areas.map(function (a, i) { return '<li><b>Parte ' + (i + 1) + '</b><div><h3>' + a.nome + '</h3><p>' + a.desc + '</p></div><span>20 perguntas</span></li>'; }).join('') + '</ol></div></section>' +
       '<section class="sec apr-s" aria-labelledby="h-c" data-rev><div class="miolo apr-2"><h2 id="h-c">Como responder</h2><ul class="lista lista-g">' + av.antes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '<li>Use as respostas: nunca, raramente, às vezes, frequentemente ou sempre.</li><li>Depois da última pergunta, escreva o seu nome e o seu e-mail.</li></ul></div></section>' +
       '<section class="sec apr-s" aria-labelledby="h-i" data-rev><div class="miolo apr-2"><h2 id="h-i">O que é importante saber</h2><ul class="lista lista-g"><li>O teste não dá diagnóstico.</li><li>' + av.limite + '</li><li>Quando terminar, você decide se quer comprar o relatório completo.</li></ul></div>' +
