@@ -87,3 +87,6 @@
 /* texto mais perto da pedra, sem encostar */
 .hero .hero-t { padding-top: clamp(112px, calc(40svh - 92px), 310px); }
 @media (max-aspect-ratio: 4/5) { .hero .hero-t { padding-top: clamp(104px, 20.5svh, 190px); } }
+/* menos espaço depois das referências fechadas */
+#referencias { padding-bottom: clamp(20px, 2.4vw, 36px); }
+#relatorio { padding-top: clamp(36px, 4vw, 64px); }
