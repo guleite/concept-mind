@@ -4,6 +4,6 @@
    Passo a passo: integracao/LEIA-ME.md */
 window.CM = window.CM || {};
 window.CM.conexao = {
-  url: '',
+  url: 'https://script.google.com/macros/s/AKfycbyJVaDpFmpUlayj-3TM7tUs62HDRu_84uV6Jrnglq_coY89SiE8eRr2L96oigKHSiSOoA/exec',
   ambiente: 'Teste interno'
 };
