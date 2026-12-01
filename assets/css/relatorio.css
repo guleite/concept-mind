@@ -22,3 +22,8 @@
   .rv { opacity: 1 !important; transform: none !important; } .ge-a { opacity: 1 !important; transform: none !important; } .gb-l i { transform: none !important; } .gb-p { left: calc(var(--v) * 1%) !important; } .gr-v { transform: none !important; opacity: 1 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* botões na mesma linha do fim das referências */
+.re .re-li > .botoes { margin-top: 0; } @media (min-width: 861px) { .re-li { grid-template-rows: auto 1fr; row-gap: 28px; } .re-li > .refs { grid-column: 2; grid-row: 1 / 3; } .re-li > .botoes { grid-column: 1; align-self: start; } }
+@media (min-width: 861px) { .re .re-g3 { align-items: stretch; } .re .re-f { aspect-ratio: auto; min-height: 380px; } }
+@media (min-width: 861px) { .re .re-f img { object-position: 92% 50%; } .sem .sem-f img { object-position: 92% 50%; } }

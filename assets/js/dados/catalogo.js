@@ -6,7 +6,7 @@ window.CM = window.CM || {};
 (function (CM) {
   'use strict';
   CM.preco = 15;
-  CM.precoTexto = 'R$ 15,00';
+  CM.precoTexto = 'R$ 15,00';
   CM.escala = ['Nunca', 'Raramente', 'Às vezes', 'Frequentemente', 'Sempre'];
   CM.avaliacoes = [];
   CM.avaliacao = function (a) {

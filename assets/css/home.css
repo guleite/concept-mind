@@ -90,3 +90,8 @@
 /* menos espaço depois das referências fechadas */
 #referencias { padding-bottom: clamp(20px, 2.4vw, 36px); }
 #relatorio { padding-top: clamp(36px, 4vw, 64px); }
+
+/* dúvidas no centro, sem vazio embaixo do título */
+#duvidas .duv-g { grid-template-columns: minmax(0, 920px); justify-content: center; gap: 36px; } #duvidas .duv-g > h2, #duvidas .duv-g > div:first-child:not(.duv-l) { text-align: center; }
+@media (max-width: 860px) and (min-height: 780px) { .ajuda-f img { height: 56%; } .ajuda-m::after { background: linear-gradient(rgba(241, 232, 219, 0) 38%, #F1E8DB 56%); } .ajuda-t { inset: 51% 0 0; } }
+#relatorio { padding-bottom: clamp(36px, 4vw, 64px); } #duvidas { padding-block: clamp(36px, 4vw, 64px); }
