@@ -7,7 +7,7 @@
   }
   var AJUDA = ['se cansa em lugares cheios', 'esquece compromissos', 'se incomoda com barulhos', 'tem dificuldade para começar tarefas', 'não entende indiretas', 'perde o foco com facilidade', 'precisa de rotina', 'fala antes de pensar'];
   var PASSOS = [
-    ['Escolha o teste', 'São três testes. Cada um mostra para quem ele é.'],
+    ['Escolha o teste', 'Cada teste mostra para quem ele é.'],
     ['Responda às perguntas', 'São 100 frases. Aparece uma por vez. Você escolhe com que frequência ela acontece.'],
     ['Veja o seu relatório', 'Quando terminar, você decide se quer comprar o relatório completo.'],
     ['Converse com um profissional', 'Leve o relatório em PDF para a consulta, se quiser.']
@@ -31,11 +31,11 @@
     var html = CM.cabecalho() + '<main id="conteudo">' +
       '<section class="hero" aria-labelledby="h-hero"><div class="hero-f"><picture data-par="-.10"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/topo-cel.webp?v=2"><img src="assets/img/topo.webp?v=3" width="2400" height="1600" alt="Jardim zen com areia rastelada em círculos em volta de uma pedra, ao amanhecer" fetchpriority="high"></picture></div>' +
       '<div class="nevoa" aria-hidden="true"><i></i><i></i></div>' +
-      '<div class="hero-t"><h1 id="h-hero">Testes online de autismo e TDAH</h1><p>Responda 100 perguntas simples e entenda quais sinais aparecem no seu dia a dia.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div></section>' +
+      '<div class="hero-t"><h1 id="h-hero">Conheça quem você é</h1><p>Testes online, em linguagem simples, para você entender melhor o seu jeito de ser.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div></section>' +
 
       '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Nome e e-mail só no final</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Mostra sinais para você conversar com um profissional</span></li></ul></div></section>' +
 
-      '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas chegam à vida adulta sem saber que têm autismo ou TDAH. Nossos testes mostram, em linguagem simples, quais sinais você tem e o que fazer depois.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
+      '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas passam anos sem entender o próprio jeito de ser. Nossos testes mostram, em linguagem simples, quais sinais você tem e o que fazer depois.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
 
       '<section class="sec" id="testes" aria-labelledby="h-testes" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-testes">Escolha um teste</h2><p>Clique no teste para ver como ele funciona antes de começar.</p></div><div class="cards">' + CM.avaliacoes.map(cartao).join('') + '</div></div></section>' +
 
@@ -55,7 +55,7 @@
 
       '<section class="fim" aria-labelledby="h-fim" data-rev><div class="miolo fim-t"><h2 id="h-fim">Comece quando quiser</h2><p>Você pode responder pelo celular, em casa.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div><div class="moldura fim-f"><img data-par="-.06" src="assets/img/sofa.webp?v=2" width="2000" height="1116" alt="Mulher sentada no sofá, respondendo pelo celular" loading="lazy"></div></section>' +
       '</main>' + CM.rodape();
-    return { html: html, titulo: 'Testes online de autismo e TDAH', ligar: ligar };
+    return { html: html, titulo: 'Conheça quem você é', ligar: ligar };
   };
 
   function ligar(app) {

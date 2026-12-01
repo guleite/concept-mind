@@ -81,3 +81,6 @@
 /* fotos novas */
 .nevoa { opacity: .6; }
 @media (max-width: 860px) { .fim-f img { object-position: 63% 32%; } }
+/* título do topo: menor e mais firme */
+.hero .hero-t h1 { font-size: clamp(2.5rem, min(5vw, 9.6svh), 4.5rem); font-weight: 520; letter-spacing: -.028em; }
+@media (max-aspect-ratio: 4/5) { .hero .hero-t h1 { font-size: clamp(2.3rem, 10.4vw, 4rem); } }
