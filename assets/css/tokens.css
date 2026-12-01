@@ -1,0 +1,42 @@
+:root {
+  /* principais */
+  --cm-musgo: #1C3A13;
+  --cm-madeira: #7E4D29;
+  --cm-areia: #E6D9C3;
+  /* apoio */
+  --cm-linho: #F3ECDF;
+  --cm-cedro: #C79A6B;
+  --cm-bambu: #6F8560;
+  --cm-broto: #C6D0B8;
+  --cm-casca: #4A2C17;
+  --cm-pedra: #8C8577;
+
+  /* uso na interface */
+  --cm-fundo: var(--cm-linho);
+  --cm-superficie: var(--cm-areia);
+  --cm-texto: var(--cm-musgo);
+  --cm-texto-secundario: #4F5A45;
+  --cm-acao: var(--cm-musgo);
+  --cm-acao-texto: var(--cm-linho);
+  --cm-selecao: var(--cm-madeira);
+  --cm-linha: #D8C9AF;
+  --cm-foco: var(--cm-madeira);
+
+  /* tipografia */
+  --cm-fonte: "Albert Sans", system-ui, sans-serif;
+  --cm-titulo-1: 300 clamp(2.5rem, 5vw, 4.5rem)/1.06 var(--cm-fonte);
+  --cm-titulo-2: 300 clamp(1.75rem, 3vw, 2.5rem)/1.18 var(--cm-fonte);
+  --cm-titulo-3: 400 1.375rem/1.3 var(--cm-fonte);
+  --cm-texto-grande: 400 1.25rem/1.6 var(--cm-fonte);
+  --cm-texto-base: 400 1.0625rem/1.65 var(--cm-fonte);
+  --cm-rotulo: 500 .9375rem/1.4 var(--cm-fonte);
+
+  /* ritmo */
+  --cm-espaco-1: 8px;
+  --cm-espaco-2: 16px;
+  --cm-espaco-3: 32px;
+  --cm-espaco-4: 64px;
+  --cm-espaco-5: 128px;
+  --cm-raio-botao: 999px;
+  --cm-raio-painel: 28px;
+}
