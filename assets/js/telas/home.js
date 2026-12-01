@@ -14,7 +14,6 @@
   ];
   var DUVIDAS = [
     ['O resultado é um diagnóstico?', 'Não. O teste mostra sinais. Só um profissional de saúde pode dar um diagnóstico.'],
-    ['Quanto custa?', 'Responder é grátis. O relatório completo custa R$ 15,00, em pagamento único, e é opcional. Não há assinatura.'],
     ['Quanto tempo leva?', 'Cerca de 15 minutos. Você pode parar e continuar depois, se deixar esta aba aberta.'],
     ['Preciso me cadastrar?', 'Não precisa criar conta nem senha. Pedimos só o seu nome e o seu e-mail depois da última pergunta.'],
     ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail e o resultado geral do teste ficam em uma planilha privada da Concept Mind.'],
