@@ -3,7 +3,7 @@
 (function (CM) {
   'use strict';
   var el = document.createElement('div'); el.className = 'prot so-tela';
-  el.innerHTML = '<button type="button" class="prot-b" aria-expanded="false" aria-controls="prot-p">Protótipo</button><div class="prot-p" id="prot-p" hidden><p>Atalhos para a apresentação. Preenchem respostas fictícias e não enviam nada para a planilha.</p><label>Teste<select data-t></select></label><label>Resultado<select data-p><option value="poucos">Poucos sinais</option><option value="alguns">Alguns sinais</option><option value="varios" selected>Vários sinais</option><option value="muitos">Muitos sinais</option></select></label><div class="prot-a"><button type="button" data-v="ultima">Última pergunta</button><button type="button" data-v="analise">Cálculo</button><button type="button" data-v="oferta">Oferta</button><button type="button" data-v="relatorio">Relatório</button><button type="button" data-v="zerar">Limpar tudo</button></div><p class="prot-s" data-s></p></div>';
+  el.innerHTML = '<button type="button" class="prot-b" aria-expanded="false" aria-controls="prot-p">Protótipo</button><div class="prot-p" id="prot-p" hidden><p>Atalhos para a apresentação. Preenchem respostas fictícias. Só o formulário de nome e e-mail envia para a planilha.</p><label>Teste<select data-t></select></label><label>Resultado<select data-p><option value="poucos">Poucos sinais</option><option value="alguns">Alguns sinais</option><option value="varios" selected>Vários sinais</option><option value="muitos">Muitos sinais</option></select></label><div class="prot-a"><button type="button" data-v="ultima">Última pergunta</button><button type="button" data-v="analise">Cálculo</button><button type="button" data-v="oferta">Oferta</button><button type="button" data-v="relatorio">Relatório</button><button type="button" data-v="zerar">Limpar tudo</button></div><p class="prot-s" data-s></p></div>';
   document.body.appendChild(el);
   var b = CM.$('.prot-b', el), p = CM.$('.prot-p', el), st = CM.$('[data-t]', el), sp = CM.$('[data-p]', el);
   st.innerHTML = CM.avaliacoes.map(function (a) { return '<option value="' + a.id + '">' + a.curto + '</option>'; }).join('');
@@ -19,7 +19,7 @@
     var av = CM.achar(st.value);
     if (v === 'zerar') { CM.avaliacoes.forEach(function (a) { CM.zerar(a.id); }); CM.esquecerContato(); abre(false); CM.irPara('#/'); return; }
     CM.zerar(av.id); var s = CM.sessao(av.id);
-    s.r = CM.ficticias(av, sp.value, Math.round(Math.random() * 900)); s.pos = av.itens.length - 1; s.pago = v === 'relatorio'; s.demo = true;
+    s.r = CM.ficticias(av, sp.value, Math.round(Math.random() * 900)); s.pos = av.itens.length - 1; s.pago = v === 'relatorio'; s.lead = v !== 'ultima';
     if (v === 'ultima') { s.r[s.r.length - 1] = null; }
     CM.salvar(av.id); abre(false); CM.irPara('#/teste/' + av.id + '/' + (v === 'ultima' ? 'perguntas' : v));
   });

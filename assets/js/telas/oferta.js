@@ -53,7 +53,7 @@
         f.addEventListener('submit', function (e) {
           e.preventDefault(); var b = CM.$('[type=submit]', f); b.disabled = true; b.textContent = 'Simulando o pagamento'; CM.avisar('Simulando o pagamento');
           t = setTimeout(function () {
-            CM.sessao(av.id).pago = true; CM.salvar(av.id); CM.etapa(av.id, 'comprou');
+            CM.sessao(av.id).pago = true; CM.salvar(av.id);
             CM.$('.pag-g', app).innerHTML = '<div class="pag-ok">' + aneis('of-s') + '<h1>Pagamento simulado com sucesso</h1><p>O seu relatório está liberado.</p><a class="btn btn-g" href="#/teste/' + av.id + '/relatorio">Abrir o meu relatório</a></div>';
             CM.$('.pag-ok a', app).focus({ preventScroll: true }); window.scrollTo(0, 0); CM.avisar('Pagamento simulado com sucesso. O seu relatório está liberado.');
           }, 1300);

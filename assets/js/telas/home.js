@@ -16,8 +16,8 @@
     ['O resultado é um diagnóstico?', 'Não. O teste mostra sinais. Só um profissional de saúde pode dar um diagnóstico.'],
     ['Quanto custa?', 'Responder é grátis. O relatório completo custa R$ 15,00, em pagamento único, e é opcional. Não há assinatura.'],
     ['Quanto tempo leva?', 'Cerca de 15 minutos. Você pode parar e continuar depois, se deixar esta aba aberta.'],
-    ['Preciso me cadastrar?', 'Não precisa criar conta nem senha. Pedimos só o seu nome e o seu e-mail antes da primeira pergunta.'],
-    ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail, o teste e a etapa ficam em uma planilha privada da Concept Mind.'],
+    ['Preciso me cadastrar?', 'Não precisa criar conta nem senha. Pedimos só o seu nome e o seu e-mail depois da última pergunta.'],
+    ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail e o resultado geral do teste ficam em uma planilha privada da Concept Mind.'],
     ['As perguntas são validadas?', 'As perguntas foram escritas a partir de escalas científicas, citadas em cada teste. A nossa redação ainda não passou por validação clínica.']
   ];
 
@@ -34,7 +34,7 @@
       '<div class="nevoa" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="hero-t"><h1 id="h-hero">Testes online de autismo e TDAH</h1><p>Responda 100 perguntas simples e entenda quais sinais aparecem no seu dia a dia.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div></section>' +
 
-      '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Pedimos só nome e e-mail</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Mostra sinais para você conversar com um profissional</span></li></ul></div></section>' +
+      '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Nome e e-mail só no final</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Mostra sinais para você conversar com um profissional</span></li></ul></div></section>' +
 
       '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas chegam à vida adulta sem saber que têm autismo ou TDAH. Nossos testes mostram, em linguagem simples, quais sinais você tem e o que fazer depois.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
 

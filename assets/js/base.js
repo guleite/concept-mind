@@ -98,11 +98,11 @@
     if (p[0] === 'exemplo') { av = CM.achar(p[1]) || CM.avaliacoes[0]; tela = 'relatorio'; }
     else if (p[0] === 'teste') {
       av = CM.achar(p[1]); tela = !av ? 'inicio' : (p[2] || 'apresentacao');
-      if (av && ['analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.completo(av)) { location.replace('#/teste/' + av.id + (CM.respondidas(av) ? '/perguntas' : '')); return; }
-      if (av && tela === 'perguntas' && !CM.contato() && !CM.sessao(av.id).demo) { tela = 'dados'; }
+      if (av && ['dados', 'analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.completo(av)) { location.replace('#/teste/' + av.id + (CM.respondidas(av) ? '/perguntas' : '')); return; }
+      if (av && ['analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.sessao(av.id).lead) { location.replace('#/teste/' + av.id + '/dados'); return; }
       if (av && tela === 'relatorio' && !CM.sessao(av.id).pago) { location.replace('#/teste/' + av.id + '/oferta'); return; }
     }
-    if (!CM.telas[tela] || (tela === 'dados' && p[2] !== 'perguntas')) { tela = 'inicio'; }
+    if (!CM.telas[tela]) { tela = 'inicio'; }
     if (sair) { try { sair(); } catch (e) { /* tela anterior já saiu */ } sair = null; }
     function troca() {
       var r = CM.telas[tela]({ av: av, exemplo: p[0] === 'exemplo' });
