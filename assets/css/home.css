@@ -84,3 +84,6 @@
 /* título do topo: menor e mais firme */
 .hero .hero-t h1 { font-size: clamp(2.5rem, min(5vw, 9.6svh), 4.5rem); font-weight: 520; letter-spacing: -.028em; }
 @media (max-aspect-ratio: 4/5) { .hero .hero-t h1 { font-size: clamp(2.3rem, 10.4vw, 4rem); } }
+/* texto mais perto da pedra, sem encostar */
+.hero .hero-t { padding-top: clamp(112px, calc(40svh - 92px), 310px); }
+@media (max-aspect-ratio: 4/5) { .hero .hero-t { padding-top: clamp(104px, 20.5svh, 190px); } }
