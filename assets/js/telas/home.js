@@ -29,7 +29,7 @@
 
   CM.telas.inicio = function () {
     var html = CM.cabecalho() + '<main id="conteudo">' +
-      '<section class="hero" aria-labelledby="h-hero"><div class="hero-f"><picture data-par="-.10"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/topo-cel.webp"><img src="assets/img/topo.webp" width="2400" height="1600" alt="Jardim zen com areia rastelada em círculos em volta de uma pedra, ao amanhecer" fetchpriority="high"></picture></div>' +
+      '<section class="hero" aria-labelledby="h-hero"><div class="hero-f"><picture data-par="-.10"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/topo-cel.webp?v=2"><img src="assets/img/topo.webp?v=3" width="2400" height="1600" alt="Jardim zen com areia rastelada em círculos em volta de uma pedra, ao amanhecer" fetchpriority="high"></picture></div>' +
       '<div class="nevoa" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="hero-t"><h1 id="h-hero">Testes online de autismo e TDAH</h1><p>Responda 100 perguntas simples e entenda quais sinais aparecem no seu dia a dia.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div></section>' +
 
@@ -43,7 +43,7 @@
       PASSOS.map(function (p, i) { return '<li class="passo" data-i="' + i + '"><button type="button" class="passo-b"><span class="passo-n">' + CM.pedrinha(i * 1.6 + .4) + '<b>' + (i + 1) + '</b></span><span><span class="passo-h">' + p[0] + '</span><span class="passo-p">' + p[1] + '</span></span></button></li>'; }).join('') +
       '</ol></div><div class="fone" aria-hidden="true"><div class="fone-t">' + [0, 1, 2, 3].map(function (i) { return '<div class="fone-s" data-s="' + i + '">' + tela(i) + '</div>'; }).join('') + '</div></div></div></div></section>' +
 
-      '<section class="ajuda" aria-labelledby="h-ajuda"><div class="ajuda-x"><div class="moldura ajuda-m"><picture class="ajuda-f"><source media="(max-width: 860px)" srcset="assets/img/varanda-cel.webp"><img src="assets/img/varanda.webp" width="2200" height="1242" alt="Homem sentado em uma varanda de madeira, com uma xícara, de frente para um jardim de areia" loading="lazy"></picture>' +
+      '<section class="ajuda" aria-labelledby="h-ajuda"><div class="ajuda-x"><div class="moldura ajuda-m"><picture class="ajuda-f"><source media="(max-width: 860px)" srcset="assets/img/varanda-cel.webp?v=2"><img src="assets/img/varanda.webp?v=2" width="2200" height="1227" alt="Homem sentado em uma varanda de madeira, com uma xícara, de frente para um jardim de areia" loading="lazy"></picture>' +
       '<div class="ajuda-t"><h2 id="h-ajuda">Os testes podem ajudar se você:</h2><ul>' + AJUDA.map(function (a) { return '<li>' + CM.pedrinha(1.4) + a + '</li>'; }).join('') + '</ul></div></div></div></section>' +
 
       '<section class="sec" id="referencias" aria-labelledby="h-ref" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-ref">De onde vêm as perguntas</h2><p>As perguntas foram escritas a partir de escalas científicas e guias de saúde. Veja as referências e os créditos de cada teste.</p></div><div class="ref-g">' +
@@ -53,7 +53,7 @@
 
       '<section class="sec duv" id="duvidas" aria-labelledby="h-duv" data-rev><div class="miolo duv-g"><h2 id="h-duv">Dúvidas frequentes</h2><div class="duv-l">' + DUVIDAS.map(function (d) { return '<details class="d-c"><summary>' + d[0] + '</summary><p>' + d[1] + '</p></details>'; }).join('') + '</div></div></section>' +
 
-      '<section class="fim" aria-labelledby="h-fim" data-rev><div class="miolo fim-t"><h2 id="h-fim">Comece quando quiser</h2><p>Você pode responder pelo celular, em casa.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div><div class="moldura fim-f"><img data-par="-.06" src="assets/img/sofa.webp" width="2000" height="1333" alt="Mulher sentada no sofá, respondendo pelo celular" loading="lazy"></div></section>' +
+      '<section class="fim" aria-labelledby="h-fim" data-rev><div class="miolo fim-t"><h2 id="h-fim">Comece quando quiser</h2><p>Você pode responder pelo celular, em casa.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div><div class="moldura fim-f"><img data-par="-.06" src="assets/img/sofa.webp?v=2" width="2000" height="1116" alt="Mulher sentada no sofá, respondendo pelo celular" loading="lazy"></div></section>' +
       '</main>' + CM.rodape();
     return { html: html, titulo: 'Testes online de autismo e TDAH', ligar: ligar };
   };
