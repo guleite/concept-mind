@@ -1,11 +1,11 @@
 CM.avaliacao({
   id: 'autismo-infantil',
-  nome: 'Teste de autismo para crianças',
+  nome: 'Questionário de sinais de autismo em crianças',
   curto: 'Autismo em crianças',
   foto: 'infantil', alt: 'Pai e filho pequeno montando uma torre de blocos de madeira',
   publico: 'Para mães, pais e responsáveis por crianças de 2 a 6 anos.',
   resumo: 'Você responde sobre a criança: contato, fala, brincadeira, rotina e sentidos.',
-  abertura: 'Este teste mostra quais sinais de autismo aparecem no dia a dia da criança e com que frequência. Ele ajuda você a conversar com o pediatra.',
+  abertura: 'Você diz com que frequência algumas situações acontecem no dia a dia da criança. No fim, vê quantas você marcou como frequentes. Isso pode ajudar você a conversar com o pediatra.',
   instrucao: 'Com que frequência isso acontece?',
   antes: ['Pense nos últimos três meses.', 'Pense em como a criança é na maior parte do tempo.', 'Se a criança ainda fala pouco, considere gestos e olhares.'],
   prefixo: 'A criança ',
@@ -61,7 +61,7 @@ CM.avaliacao({
   ],
   passos: [
     { t: 'Converse com o pediatra', p: 'Ele pode aplicar o teste oficial e indicar especialistas.' },
-    { t: 'Leve este relatório', p: 'Ele ajuda a lembrar dos sinais durante a consulta.' },
+    { t: 'Leve este resumo, se quiser', p: 'Ele ajuda a lembrar das situações durante a consulta.' },
     { t: 'Entre 16 e 30 meses, faça o M-CHAT-R/F', p: 'É gratuito e está na Caderneta Digital da Criança, do Ministério da Saúde.' },
     { t: 'Use o SUS, se precisar', p: 'Comece pela Unidade Básica de Saúde. O atendimento é gratuito.' }
   ]

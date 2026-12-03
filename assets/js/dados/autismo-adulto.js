@@ -1,11 +1,11 @@
 CM.avaliacao({
   id: 'autismo-adulto',
-  nome: 'Teste de autismo para adultos',
+  nome: 'Questionário de sinais de autismo em adultos',
   curto: 'Autismo em adultos',
   foto: 'adulta', alt: 'Mulher sentada perto de uma janela, olhando para o lado',
   publico: 'Para pessoas com 18 anos ou mais.',
-  resumo: 'Mostra sinais de autismo na convivência, na comunicação, na rotina e nos sentidos.',
-  abertura: 'Este teste mostra quais sinais de autismo aparecem na sua vida e com que frequência. Ele ajuda você a decidir se vale procurar uma avaliação.',
+  resumo: 'Pergunta sobre convivência, na comunicação, na rotina e nos sentidos.',
+  abertura: 'Você diz com que frequência algumas situações acontecem na sua vida. No fim, vê quantas você marcou como frequentes. Isso pode ajudar você a decidir se vale procurar uma avaliação profissional.',
   instrucao: 'Com que frequência isso acontece com você?',
   antes: ['Pense na sua vida em geral, desde a infância.', 'Escolha a primeira resposta que parecer verdadeira.', 'Não existe resposta certa ou errada.'],
   exemplo: [1.0, .78, 1.06, 1.24, 1.1],
@@ -59,7 +59,7 @@ CM.avaliacao({
   ],
   passos: [
     { t: 'Marque uma consulta', p: 'Procure psicólogo, psiquiatra ou neurologista que atenda adultos autistas.' },
-    { t: 'Leve este relatório', p: 'Ele ajuda a lembrar dos sinais durante a consulta.' },
+    { t: 'Leve este resumo, se quiser', p: 'Ele ajuda a lembrar das situações durante a consulta.' },
     { t: 'Anote exemplos', p: 'Escreva três situações da infância parecidas com o que você marcou.' },
     { t: 'Use o SUS, se precisar', p: 'Comece pela Unidade Básica de Saúde. O atendimento é gratuito.' }
   ]

@@ -81,3 +81,7 @@
 @media (min-width: 861px) { .sem-g, .re-g3 { align-items: stretch; } .sem-f, .re-f { aspect-ratio: auto; min-height: 380px; } }
 @media (max-width: 900px) { .apr-d { grid-template-columns: 1fr; } } @media (max-width: 860px) { .pag-l { order: -1; } }
 .nq { white-space: nowrap; } .of-d .duv-g:not(:has(.essencial)) { grid-template-columns: minmax(0, 920px); justify-content: center; gap: 32px; text-align: center; } .of-d .duv-g:not(:has(.essencial)) .duv-l { text-align: left; }
+/* termos e privacidade */
+.lg { padding: 24px 0 clamp(56px, 7vw, 104px); } .lg-m { max-width: 820px; display: grid; gap: 22px; } .lg h1 { font-size: clamp(2.2rem, 4vw, 3.25rem); } .lg h2 { font-size: 1.5rem; margin-bottom: 8px; } .lg section p + p { margin-top: 8px; } .lg strong { font-weight: 600; }
+.lg-av { background: var(--papel); border: 1.5px solid var(--madeira); border-radius: 20px; padding: 16px 22px; } .lg-d { color: var(--tinta-2); }
+.rod-n { flex-wrap: wrap; }

@@ -14,8 +14,8 @@
     var c = CM.contato(), s = CM.sessao(av.id);
     if (!c || !c.aceite) { return; }
     if (!CM.conexao.url) { estado('nao'); return; }
-    var faixa = CM.calcular(av, s.r).faixa;
-    gravar('fila', (ler('fila') || []).concat([{ nome: c.nome, email: c.email, teste: av.id, faixa: faixa, aceite: c.aceite }])); enviar();
+    /* só nome, e-mail e o questionário respondido; respostas e contagens ficam na aba */
+    gravar('fila', (ler('fila') || []).concat([{ nome: c.nome, email: c.email, teste: av.id, aceite: c.aceite, responsavel: !!s.responsavel }])); enviar();
   };
 
   /* um envio por vez; se falhar, tenta de novo sem travar a pessoa */

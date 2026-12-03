@@ -1,11 +1,11 @@
 CM.avaliacao({
   id: 'tdah',
-  nome: 'Teste de TDAH para adultos',
+  nome: 'Questionário de sinais de TDAH em adultos',
   curto: 'TDAH em adultos',
   foto: 'tdah', alt: 'Homem na mesa de trabalho, com a mão no queixo, olhando para longe',
   publico: 'Para pessoas com 18 anos ou mais.',
-  resumo: 'Mostra sinais de TDAH na atenção, na memória, na organização, no corpo e nas decisões.',
-  abertura: 'Este teste mostra quais sinais de TDAH aparecem na sua vida e com que frequência. Ele ajuda você a decidir se vale procurar uma avaliação.',
+  resumo: 'Pergunta sobre atenção, na memória, na organização, no corpo e nas decisões.',
+  abertura: 'Você diz com que frequência algumas situações acontecem na sua vida. No fim, vê quantas você marcou como frequentes. Isso pode ajudar você a decidir se vale procurar uma avaliação profissional.',
   instrucao: 'Com que frequência isso acontece com você?',
   antes: ['Pense nos últimos seis meses.', 'Responda como é de verdade, mesmo quando você se esforça para compensar.', 'Não existe resposta certa ou errada.'],
   exemplo: [1.22, 1.1, 1.14, .84, .74],
@@ -59,7 +59,7 @@ CM.avaliacao({
   ],
   passos: [
     { t: 'Marque uma consulta', p: 'Procure psiquiatra, neurologista ou psicólogo com experiência em TDAH em adultos.' },
-    { t: 'Leve este relatório', p: 'Ele ajuda a lembrar dos sinais durante a consulta.' },
+    { t: 'Leve este resumo, se quiser', p: 'Ele ajuda a lembrar das situações durante a consulta.' },
     { t: 'Anote como era na infância', p: 'A avaliação investiga sinais antes dos 12 anos.' },
     { t: 'Use o SUS, se precisar', p: 'Comece pela Unidade Básica de Saúde. O atendimento é gratuito.' }
   ]

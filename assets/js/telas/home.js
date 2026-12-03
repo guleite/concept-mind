@@ -9,22 +9,22 @@
   var PASSOS = [
     ['Escolha o teste', 'Cada teste mostra para quem ele é.'],
     ['Responda às perguntas', 'São 100 frases. Aparece uma por vez. Você escolhe com que frequência ela acontece.'],
-    ['Veja o seu relatório', 'Quando terminar, você decide se quer comprar o relatório completo.'],
-    ['Converse com um profissional', 'Leve o relatório em PDF para a consulta, se quiser.']
+    ['Veja o seu resumo', 'Quando terminar, você decide se quer comprar o resumo completo.'],
+    ['Converse com um profissional', 'Só um profissional pode avaliar. Leve o resumo em PDF, se quiser.']
   ];
   var DUVIDAS = [
-    ['O resultado é um diagnóstico?', 'Não. O teste mostra sinais. Só um profissional de saúde pode dar um diagnóstico.'],
+    ['O resultado é um diagnóstico?', 'Não. O teste mostra com que frequência você marcou cada situação. Ele não diz se você tem ou não uma condição. Só um profissional de saúde pode avaliar e dar um diagnóstico.'],
     ['Quanto tempo leva?', 'Cerca de 15 minutos. Você pode parar e continuar depois, se deixar esta aba aberta.'],
     ['Preciso me cadastrar?', 'Não precisa criar conta nem senha. Pedimos só o seu nome e o seu e-mail depois da última pergunta.'],
-    ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail e o resultado geral do teste ficam em uma planilha privada da Concept Mind.'],
-    ['As perguntas são validadas?', 'As perguntas foram escritas a partir de escalas científicas, citadas em cada teste. A nossa redação ainda não passou por validação clínica.']
+    ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail e o nome do teste respondido ficam em uma planilha privada da Concept Mind. Veja a política de privacidade.'],
+    ['As perguntas são validadas?', 'Não. As frases foram escritas por nós a partir de escalas científicas, citadas em cada teste, mas não passaram por validação científica. Por isso o resultado não tem nota de corte nem classificação.']
   ];
 
   function tela(i) {
     if (i === 0) { return '<p class="t-h">Escolha um teste</p>' + CM.avaliacoes.map(function (a) { return '<span class="t-l"><img src="assets/img/' + a.foto + '.webp" alt="" loading="lazy"><span>' + a.curto + '</span></span>'; }).join(''); }
     if (i === 1) { return '<p class="t-m">Pergunta 12 de 100</p><span class="t-b"><i></i></span><p class="t-q">Evito alimentos por causa da textura.</p>' + CM.escala.map(function (e, k) { return '<span class="t-o' + (k === 3 ? ' on' : '') + '">' + CM.pedrinha(k * 1.9) + e + '</span>'; }).join(''); }
-    if (i === 2) { return '<p class="t-h">Seu relatório</p>' + CM.avaliacoes[0].areas.map(function (a, k) { return '<span class="t-g"><span>' + a.nome + '</span><i style="--v:' + [46, 62, 78, 70, 55][k] + '"></i></span>'; }).join('') + '<p class="t-n">Exemplo com dados fictícios</p>'; }
-    return '<span class="t-f"><img src="assets/img/conversa.webp" alt="" loading="lazy"></span><p class="t-h">Relatório em PDF</p><span class="t-x"></span><span class="t-x"></span><span class="t-x c"></span>';
+    if (i === 2) { return '<p class="t-h">Seu resumo</p>' + CM.avaliacoes[0].areas.map(function (a, k) { return '<span class="t-g"><span>' + a.nome + '</span><i style="--v:' + [46, 62, 78, 70, 55][k] + '"></i></span>'; }).join('') + '<p class="t-n">Exemplo com dados fictícios</p>'; }
+    return '<span class="t-f"><img src="assets/img/conversa.webp" alt="" loading="lazy"></span><p class="t-h">Resumo em PDF</p><span class="t-x"></span><span class="t-x"></span><span class="t-x c"></span>';
   }
 
   CM.telas.inicio = function () {
@@ -33,9 +33,9 @@
       '<div class="nevoa" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="hero-t"><h1 id="h-hero">Conheça quem você é</h1><p>Testes online, em linguagem simples, para você entender melhor o seu jeito de ser.</p><a class="btn btn-g" href="#/" data-ir="testes">Escolher um teste</a></div></section>' +
 
-      '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Nome e e-mail só no final</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Mostra sinais para você conversar com um profissional</span></li></ul></div></section>' +
+      '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Nome e e-mail só no final</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Organiza as suas respostas para você conversar com um profissional</span></li></ul></div></section>' +
 
-      '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas passam anos sem entender o próprio jeito de ser. Nossos testes mostram, em linguagem simples, quais sinais você tem e o que fazer depois.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
+      '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas passam anos sem entender o próprio jeito de ser. Nossos testes mostram, em linguagem simples, com que frequência algumas situações aparecem no seu dia a dia e onde buscar ajuda.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
 
       '<section class="sec" id="testes" aria-labelledby="h-testes" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-testes">Escolha um teste</h2><p>Clique no teste para ver como ele funciona antes de começar.</p></div><div class="cards">' + CM.avaliacoes.map(cartao).join('') + '</div></div></section>' +
 
@@ -49,7 +49,7 @@
       '<section class="sec" id="referencias" aria-labelledby="h-ref" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-ref">De onde vêm as perguntas</h2><p>As perguntas foram escritas a partir de escalas científicas e guias de saúde. Veja as referências e os créditos de cada teste.</p></div><div class="ref-g">' +
       CM.avaliacoes.map(function (av) { return '<details class="ref-a"><summary><h3>' + av.curto + '</h3></summary><div class="ref-ab" data-norev>' + CM.refsLista(av) + '</div></details>'; }).join('') + '</div><p class="ref-n">A redação das perguntas é nossa. Ela não é a versão oficial das escalas e ainda não passou por validação clínica.</p></div></section>' +
 
-      '<section class="sec rel" id="relatorio" aria-labelledby="h-rel" data-rev><div class="miolo rel-g"><figure class="foto"><img data-par="-.05" src="assets/img/conversa.webp" width="1800" height="1200" alt="Duas pessoas conversando em um consultório claro" loading="lazy"></figure><div class="rel-t"><h2 id="h-rel">O que vem no relatório</h2><ul class="lista"><li>O seu resultado geral</li><li>O resultado de cada uma das 5 áreas</li><li>Os sinais que mais aparecem</li><li>Dicas simples para o dia a dia</li><li>O que fazer depois</li></ul><a class="btn btn-v" href="#/exemplo/' + CM.avaliacoes[0].id + '">Ver um exemplo</a></div></div></section>' +
+      '<section class="sec rel" id="relatorio" aria-labelledby="h-rel" data-rev><div class="miolo rel-g"><figure class="foto"><img data-par="-.05" src="assets/img/conversa.webp" width="1800" height="1200" alt="Duas pessoas conversando em um consultório claro" loading="lazy"></figure><div class="rel-t"><h2 id="h-rel">O que vem no resumo</h2><ul class="lista"><li>Quantas situações você marcou como frequentes</li><li>A contagem de cada uma das 5 partes</li><li>A lista das frases frequentes</li><li>Todas as suas respostas</li><li>Onde buscar ajuda</li></ul><a class="btn btn-v" href="#/exemplo/' + CM.avaliacoes[0].id + '">Ver um exemplo</a></div></div></section>' +
 
       '<section class="sec duv" id="duvidas" aria-labelledby="h-duv" data-rev><div class="miolo duv-g"><h2 id="h-duv">Dúvidas frequentes</h2><div class="duv-l">' + DUVIDAS.map(function (d) { return '<details class="d-c"><summary>' + d[0] + '</summary><p>' + d[1] + '</p></details>'; }).join('') + '</div></div></section>' +
 

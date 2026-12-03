@@ -27,3 +27,8 @@
 .re .re-li > .botoes { margin-top: 0; } @media (min-width: 861px) { .re-li { grid-template-rows: auto 1fr; row-gap: 28px; } .re-li > .refs { grid-column: 2; grid-row: 1 / 3; } .re-li > .botoes { grid-column: 1; align-self: start; } }
 @media (min-width: 861px) { .re .re-g3 { align-items: stretch; } .re .re-f { aspect-ratio: auto; min-height: 380px; } }
 @media (min-width: 861px) { .re .re-f img { object-position: 92% 50%; } .sem .sem-f img { object-position: 92% 50%; } }
+
+/* resumo sem faixas */
+.re-av { background: var(--papel); border: 1.5px solid var(--madeira); border-radius: 20px; padding: 14px 22px; max-width: 40em; font-size: 1.0625rem; } .re-av strong { font-weight: 600; }
+.re-gx { display: grid; gap: 10px; color: var(--tinta-2); font-size: 1.125rem; } .re-g1 .indice span { white-space: nowrap; }
+@media print { .re-av { border-width: 1px; } }

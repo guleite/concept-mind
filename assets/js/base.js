@@ -62,7 +62,7 @@
   CM.rodape = function () {
     return '<footer class="rodape"><div class="miolo"><div class="rod-g"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a>' +
       '<div class="rod-t"><p>Os testes mostram sinais. Eles não dão diagnóstico e não substituem a avaliação de um profissional.</p><p><strong>Precisa conversar agora? Ligue <a href="tel:188">188</a>.</strong> O CVV atende 24 horas, de graça. Em emergência, ligue <a href="tel:192">192</a>.</p></div>' +
-      '<nav class="rod-n" aria-label="Rodapé"><a href="#/" data-ir="testes">Testes</a><a href="#/" data-ir="referencias">Referências</a><a href="#/" data-ir="duvidas">Dúvidas</a>' + CM.botaoCalmo() + '</nav></div>' +
+      '<nav class="rod-n" aria-label="Rodapé"><a href="#/" data-ir="testes">Testes</a><a href="#/" data-ir="referencias">Referências</a><a href="#/" data-ir="duvidas">Dúvidas</a><a href="#/termos">Termos de uso</a><a href="#/privacidade">Privacidade</a>' + CM.botaoCalmo() + '</nav></div>' +
       '<p class="rod-p">Protótipo para validação interna. Perguntas, preços e pagamentos são demonstrativos. As fotos foram geradas por inteligência artificial.</p></div></footer>';
   };
 
@@ -95,7 +95,8 @@
   });
   function rota() {
     var p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), tela = 'inicio', av = null;
-    if (p[0] === 'exemplo') { av = CM.achar(p[1]) || CM.avaliacoes[0]; tela = 'relatorio'; }
+    if (p[0] === 'termos' || p[0] === 'privacidade') { tela = p[0]; }
+    else if (p[0] === 'exemplo') { av = CM.achar(p[1]) || CM.avaliacoes[0]; tela = 'relatorio'; }
     else if (p[0] === 'teste') {
       av = CM.achar(p[1]); tela = !av ? 'inicio' : (p[2] || 'apresentacao');
       if (av && ['dados', 'analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.completo(av)) { location.replace('#/teste/' + av.id + (CM.respondidas(av) ? '/perguntas' : '')); return; }
