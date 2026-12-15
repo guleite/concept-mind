@@ -3,21 +3,21 @@
   'use strict';
   function cartao(av) {
     return '<a class="card" href="#/teste/' + av.id + '"><span class="card-f"><img src="assets/img/' + av.foto + '.webp" width="1100" height="1370" alt="' + av.alt + '" loading="lazy"></span>' +
-      '<span class="card-t"><span class="card-n">' + av.nome + '</span><span class="card-p">' + av.publico + '</span><span class="card-d">100 perguntas, ' + CM.minutos(av) + '</span><span class="btn btn-v">Ver este teste</span></span></a>';
+      '<span class="card-t"><span class="card-n">' + av.nome + '</span><span class="card-p">' + av.publico + '</span><span class="card-d">' + av.itens.length + ' perguntas, ' + CM.minutos(av) + '</span><span class="btn btn-v">Ver este teste</span></span></a>';
   }
   var AJUDA = ['se cansa em lugares cheios', 'esquece compromissos', 'se incomoda com barulhos', 'tem dificuldade para começar tarefas', 'não entende indiretas', 'perde o foco com facilidade', 'precisa de rotina', 'fala antes de pensar'];
   var PASSOS = [
     ['Escolha o teste', 'Cada teste mostra para quem ele é.'],
-    ['Responda às perguntas', 'São 100 frases. Aparece uma por vez. Você escolhe com que frequência ela acontece.'],
+    ['Responda às perguntas', 'As frases aparecem uma por vez. Você escolhe com que frequência ela acontece.'],
     ['Veja o seu resumo', 'Quando terminar, você decide se quer comprar o resumo completo.'],
     ['Converse com um profissional', 'Só um profissional pode avaliar. Leve o resumo em PDF, se quiser.']
   ];
   var DUVIDAS = [
     ['O resultado é um diagnóstico?', 'Não. O teste mostra com que frequência você marcou cada situação. Ele não diz se você tem ou não uma condição. Só um profissional de saúde pode avaliar e dar um diagnóstico.'],
-    ['Quanto tempo leva?', 'Cerca de 15 minutos. Você pode parar e continuar depois, se deixar esta aba aberta.'],
+    ['Quanto tempo leva?', 'De 2 a 15 minutos, conforme o teste. Você pode parar e continuar depois, se deixar esta aba aberta.'],
     ['Preciso me cadastrar?', 'Não precisa criar conta nem senha. Pedimos só o seu nome e o seu e-mail depois da última pergunta.'],
     ['Alguém vê as minhas respostas?', 'Não. As respostas ficam só nesta aba e somem quando você fecha a aba. O seu nome, o seu e-mail e o nome do teste respondido ficam em uma planilha privada da Concept Mind. Veja a política de privacidade.'],
-    ['As perguntas são validadas?', 'Não. As frases foram escritas por nós a partir de escalas científicas, citadas em cada teste, mas não passaram por validação científica. Por isso o resultado não tem nota de corte nem classificação.']
+    ['As perguntas são validadas?', 'Depende do teste. Os testes científicos (PHQ-9, GAD-7, DASS-21, CBI, SAS-SV e IPIP-50) usam as perguntas publicadas pelos pesquisadores, com a correção oficial. Os questionários de autismo e TDAH foram escritos por nós a partir de escalas científicas, citadas em cada teste, e não passaram por validação científica. Por isso eles não têm nota de corte nem classificação.']
   ];
 
   function tela(i) {
@@ -36,6 +36,8 @@
       '<section class="fatos" aria-label="Resumo"><div class="miolo"><ul><li><strong>Grátis para responder</strong><span>Nome e e-mail só no final</span></li><li><strong>Cerca de 15 minutos</strong><span>Uma pergunta por vez</span></li><li><strong>Não é diagnóstico</strong><span>Organiza as suas respostas para você conversar com um profissional</span></li></ul></div></section>' +
 
       '<section class="frase" aria-label="O que é"><div class="miolo"><p class="frase-t">' + 'Muitas pessoas passam anos sem entender o próprio jeito de ser. Nossos testes mostram, em linguagem simples, com que frequência algumas situações aparecem no seu dia a dia e onde buscar ajuda.'.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ') + '</p></div></section>' +
+
+      '<section class="sec" id="testes-v" aria-labelledby="h-testes-v" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-testes-v">Testes científicos</h2><p>Questionários publicados por pesquisadores, com correção e pontos de corte oficiais. Não fazem diagnóstico.</p></div>' + CM.vCartoes() + '</div></section>' +
 
       '<section class="sec" id="testes" aria-labelledby="h-testes" data-rev><div class="miolo"><div class="sec-h"><h2 id="h-testes">Escolha um teste</h2><p>Clique no teste para ver como ele funciona antes de começar.</p></div><div class="cards">' + CM.avaliacoes.map(cartao).join('') + '</div></div></section>' +
 

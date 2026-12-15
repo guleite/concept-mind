@@ -9,16 +9,29 @@ window.CM = window.CM || {};
   CM.precoTexto = 'R$ 15,00';
   CM.escala = ['Nunca', 'Raramente', 'Às vezes', 'Frequentemente', 'Sempre'];
   CM.avaliacoes = [];
+  /* Duas formas de montar os itens:
+     - areas[].frases: itens agrupados por área, na ordem das áreas (questionários atuais);
+     - perguntas: lista na ordem oficial do instrumento, cada uma com { t, a (índice da área), inv }.
+       Use para escalas validadas, em que a ordem dos itens não pode mudar.
+     escala: opções de resposta do teste; sem ela, vale CM.escala. */
   CM.avaliacao = function (a) {
     a.itens = [];
-    a.areas.forEach(function (ar, k) {
-      ar.frases.forEach(function (f) {
-        var inv = f.charAt(0) === '-', t = inv ? f.slice(1).trim() : f;
-        a.itens.push({ a: k, inv: inv, t: (a.prefixo ? a.prefixo + t : t) + '.' });
+    if (a.perguntas) {
+      a.agrupado = false;
+      a.perguntas.forEach(function (p) { a.itens.push({ a: p.a || 0, inv: !!p.inv, t: p.t }); });
+    } else {
+      a.agrupado = true;
+      a.areas.forEach(function (ar, k) {
+        ar.frases.forEach(function (f) {
+          var inv = f.charAt(0) === '-', t = inv ? f.slice(1).trim() : f;
+          a.itens.push({ a: k, inv: inv, t: (a.prefixo ? a.prefixo + t : t) + '.' });
+        });
       });
-    });
+    }
     CM.avaliacoes.push(a);
   };
+  CM.escalaDe = function (av) { return av.escala || CM.escala; };
+  CM.naArea = function (av, k) { return av.itens.filter(function (it) { return it.a === k; }).length; };
   CM.achar = function (id) { return CM.avaliacoes.filter(function (a) { return a.id === id; })[0]; };
   CM.proximas = ['Ansiedade', 'Depressão', 'Estresse', 'Sono'];
 
@@ -26,7 +39,9 @@ window.CM = window.CM || {};
      validado, então nenhuma classificação teria base científica. Só contamos. */
 
   CM.calcular = function (av, respostas) {
-    var max = CM.escala.length - 1;
+    /* teste com cálculo próprio (escala validada): a função vem no arquivo do teste */
+    if (av.calcular) { return av.calcular(respostas, av); }
+    var max = CM.escalaDe(av).length - 1;
     var itens = av.itens.map(function (it, i) {
       var b = respostas[i]; if (b == null) { return null; }
       var v = b / max; return { q: i, bruto: b, v: it.inv ? 1 - v : v, area: it.a };
@@ -49,9 +64,9 @@ window.CM = window.CM || {};
   /* respostas fictícias para o exemplo e para a apresentação */
   function acaso(s) { var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   CM.ficticias = function (av, perfil, sem) {
-    var alvo = { poucos: .16, alguns: .38, varios: .60, muitos: .84, exemplo: .58 }[perfil] || .5, pesos = av.exemplo || [1, 1, 1, 1, 1], max = CM.escala.length - 1;
+    var alvo = { poucos: .16, alguns: .38, varios: .60, muitos: .84, exemplo: .58 }[perfil] || .5, pesos = av.exemplo || av.areas.map(function () { return 1; }), max = CM.escalaDe(av).length - 1;
     return av.itens.map(function (it, i) {
-      var a = alvo * (perfil === 'exemplo' ? pesos[it.a] : 1) + (acaso(i * 5 + (sem || 3)) - .5) * .5;
+      var a = alvo * (perfil === 'exemplo' ? (pesos[it.a] || 1) : 1) + (acaso(i * 5 + (sem || 3)) - .5) * .5;
       var v = Math.max(0, Math.min(1, a)); if (it.inv) { v = 1 - v; }
       return Math.round(v * max);
     });

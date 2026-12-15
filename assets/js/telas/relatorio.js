@@ -5,7 +5,7 @@
     var av = ctx.av, ex = ctx.exemplo, inf = av.id === 'autismo-infantil';
     var cal = CM.calcular(av, ex ? CM.ficticias(av, 'exemplo', 9) : CM.sessao(av.id).r);
     var data = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-    function sinal(x) { return '<li><span>' + av.itens[x.q].t + '</span><em>' + CM.escala[x.bruto] + '</em></li>'; }
+    function sinal(x) { return '<li><span>' + av.itens[x.q].t + '</span><em>' + CM.escalaDe(av)[x.bruto] + '</em></li>'; }
     var fortes = cal.areas.reduce(function (l, a) { return l.concat(a.itens.filter(function (x) { return x.v >= .75; })); }, []);
     var inv = fortes.some(function (x) { return av.itens[x.q].inv; });
 
@@ -28,7 +28,7 @@
 
       '<section class="re-s" aria-labelledby="h-x" data-rev><div class="miolo re-g3"><div><h2 id="h-x">O que fazer depois</h2><ol class="prox">' + av.passos.map(function (p) { return '<li><h3>' + p.t + '</h3><p>' + p.p + '</p></li>'; }).join('') + '</ol>' + (av.essencial ? '<p class="essencial">' + av.essencial + '</p>' : '') + '</div><figure class="foto re-f"><img src="assets/img/conversa.webp" width="1800" height="1200" alt="Duas pessoas conversando em um consultório claro" loading="lazy"></figure></div></section>' +
 
-      '<section class="re-s re-r" aria-labelledby="h-r" data-rev><div class="miolo"><h2 id="h-r">Todas as suas respostas</h2><div class="duv-l">' + cal.areas.map(function (a) { return '<details class="d-c"><summary>' + a.nome + ', 20 respostas</summary><ol class="sinais sinais-p">' + a.itens.map(sinal).join('') + '</ol></details>'; }).join('') + '</div></div></section>' +
+      '<section class="re-s re-r" aria-labelledby="h-r" data-rev><div class="miolo"><h2 id="h-r">Todas as suas respostas</h2><div class="duv-l">' + cal.areas.map(function (a) { return '<details class="d-c"><summary>' + a.nome + ', ' + a.n + ' respostas</summary><ol class="sinais sinais-p">' + a.itens.map(sinal).join('') + '</ol></details>'; }).join('') + '</div></div></section>' +
 
       '<section class="re-s" aria-labelledby="h-q" data-rev><div class="miolo"><h2 id="h-q">Limites e referências</h2><div class="re-li"><div class="re-lt"><p>Este resumo não é diagnóstico, laudo, relatório psicológico nem parecer. Ele não substitui a avaliação de um profissional de saúde.</p><p>' + av.limite + '</p><p>' + av.baseResumo + ' A redação das frases é nossa. Ela não é a versão oficial das escalas e não passou por validação científica.</p><p><strong>Precisa conversar agora? Ligue <a href="tel:188">188</a>.</strong> O CVV atende 24 horas, de graça. Em emergência, ligue 192.</p></div>' + CM.refsLista(av) +
       '<div class="botoes so-tela">' + (ex ? '<a class="btn" href="#/teste/' + av.id + '">Começar este questionário</a>' : '<button type="button" class="btn" data-pdf>Salvar PDF</button>') + '<a class="btn btn-v" href="#/" data-ir="testes">Fazer outro teste</a></div></div></div></section></main>' + CM.rodape();

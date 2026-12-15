@@ -1,4 +1,4 @@
-/* Depois das 100 perguntas, antes do valor: nome, e-mail e autorização */
+/* Depois das perguntas, antes do valor: nome, e-mail e autorização */
 (function (CM) {
   'use strict';
   var ERROS = { nome: 'Escreva o seu nome.', email: 'Escreva um e-mail válido. Exemplo: nome@exemplo.com', aceite: 'Para continuar, marque esta autorização.', responsavel: 'Este teste só pode ser respondido pelo responsável legal.' };

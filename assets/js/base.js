@@ -55,7 +55,7 @@
   CM.logo = function (ate) { return '<picture><source media="(max-width: ' + (ate || 860) + 'px)" srcset="assets/img/logo-reforcado-principal.svg"><img src="assets/img/logo-principal.svg" width="204" height="32" alt="Concept Mind"></picture>'; };
   CM.cabecalho = function () {
     return '<header class="cab"><div class="cab-i"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a>' +
-      '<nav class="nav" aria-label="Principal"><a href="#/" data-ir="testes">Testes</a><a href="#/" data-ir="como">Como funciona</a><a href="#/" data-ir="referencias">Referências</a><a href="#/" data-ir="duvidas">Dúvidas</a></nav>' +
+      '<nav class="nav" aria-label="Principal"><a href="#/" data-ir="testes-v">Testes</a><a href="#/como-funcionam">Como nossos testes funcionam</a><a href="#/" data-ir="referencias">Referências</a><a href="#/" data-ir="duvidas">Dúvidas</a></nav>' +
       '<a class="btn btn-p" href="#/" data-ir="testes">Começar</a></div></header>';
   };
   CM.cabMinimo = function (dir) { return '<header class="cab cab-min"><div class="cab-i"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a><div class="cab-dir">' + (dir || '') + '</div></div></header>'; };
@@ -95,13 +95,16 @@
   });
   function rota() {
     var p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean), tela = 'inicio', av = null;
-    if (p[0] === 'termos' || p[0] === 'privacidade') { tela = p[0]; }
+    if (p[0] === 'termos' || p[0] === 'privacidade' || p[0] === 'como-funcionam') { tela = p[0]; }
     else if (p[0] === 'exemplo') { av = CM.achar(p[1]) || CM.avaliacoes[0]; tela = 'relatorio'; }
     else if (p[0] === 'teste') {
       av = CM.achar(p[1]); tela = !av ? 'inicio' : (p[2] || 'apresentacao');
+      if (av && av.validado) { var ir = CM.vPortao(av, p[2] || 'pagina'); if (ir) { location.replace(ir); return; } tela = p[2] === 'pagamento' ? 'pagamento' : 'v-' + (p[2] || 'pagina'); }
+      else {
       if (av && ['dados', 'analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.completo(av)) { location.replace('#/teste/' + av.id + (CM.respondidas(av) ? '/perguntas' : '')); return; }
       if (av && ['analise', 'oferta', 'pagamento', 'relatorio', 'sem-relatorio'].indexOf(tela) >= 0 && !CM.sessao(av.id).lead) { location.replace('#/teste/' + av.id + '/dados'); return; }
       if (av && tela === 'relatorio' && !CM.sessao(av.id).pago) { location.replace('#/teste/' + av.id + '/oferta'); return; }
+      }
     }
     if (!CM.telas[tela]) { tela = 'inicio'; }
     if (sair) { try { sair(); } catch (e) { /* tela anterior já saiu */ } sair = null; }

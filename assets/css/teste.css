@@ -23,7 +23,7 @@
 .prog-a { color: var(--tinta-2); }
 .qz-f { flex: 1; display: flex; flex-direction: column; } .qz-g { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 4vh, 44px); padding-top: 24px; }
 .qz-q { display: grid; justify-items: center; text-align: center; gap: 12px; } .qz-i { color: var(--tinta-2); } .qz-p { font: 450 clamp(1.7rem, 3.2vw, 2.5rem)/1.2 var(--fonte); letter-spacing: -.024em; color: var(--musgo); max-width: 20em; min-height: 2.4em; text-wrap: balance; }
-.ops { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+.ops { position: relative; display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); }
 .ops::before { content: ""; position: absolute; inset: 14px 0 auto; height: 110px; background: repeating-linear-gradient(#E4D9C7 0 1.4px, transparent 1.4px 12px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .op { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; cursor: pointer; text-align: center; } .op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
 .op-s { position: relative; width: 100%; height: 138px; pointer-events: none; } .op-s svg { position: absolute; left: 50%; top: 50%; width: 138px; height: 138px; margin: -69px 0 0 -69px; max-width: none; overflow: visible; }
