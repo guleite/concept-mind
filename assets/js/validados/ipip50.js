@@ -43,6 +43,7 @@
 
   CM.validado({
     id: 'ipip-50', sigla: 'IPIP-50', tema: 'Personalidade', minutos: 7, porPagina: 10, semRastreio: true,
+    foto: 'adulta', alt: 'Mulher sentada perto de uma janela, olhando para o lado',
     titulo: 'Teste de personalidade Big Five (50 perguntas)',
     chamada: 'Os 5 traços que explicam muito do seu jeito',
     subtitulo: 'O modelo de personalidade mais usado na pesquisa científica, em 50 frases rápidas.',

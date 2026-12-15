@@ -17,6 +17,7 @@
 
   CM.validado({
     id: 'cbi', sigla: 'CBI', tema: 'Trabalho e cansaço', minutos: 3,
+    foto: 'tdah', alt: 'Homem na mesa de trabalho, com a mão no queixo, olhando para longe',
     titulo: 'Teste de esgotamento (burnout) – CBI',
     chamada: 'Cansaço que o fim de semana não resolve?',
     subtitulo: '13 perguntas de um questionário científico sobre esgotamento, estudado no Brasil com profissionais de saúde e professores.',

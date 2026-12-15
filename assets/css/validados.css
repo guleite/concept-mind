@@ -17,10 +17,6 @@
 @media (max-width: 900px) { .vp-g { grid-template-columns: 1fr; } .vp-t .btn { width: 100%; } .vp-a { padding-top: 96px; } .vp-s { padding: 26px 24px; } }
 
 /* home */
-.v-tema + .v-tema { margin-top: 36px; } .v-tema h3 { font-size: 1.125rem; color: var(--madeira); margin-bottom: 14px; }
-.v-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.v-card { display: grid; gap: 8px; align-content: start; background: var(--papel); border-radius: var(--raio-2); padding: 24px 26px; text-decoration: none; border: 1.5px solid transparent; transition: border-color .2s; }
-.v-card:hover { border-color: var(--madeira); } .v-card-s { font-weight: 600; color: var(--musgo); } .v-card-n { font-size: 1.25rem; line-height: 1.35; } .v-card-d { color: var(--tinta-2); font-size: 1rem; }
 
 /* consentimento e perguntas iniciais */
 .v-cons, .v-ini { max-width: 760px; margin-inline: auto; }

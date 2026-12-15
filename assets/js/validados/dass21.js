@@ -54,6 +54,7 @@
 
   CM.validado({
     id: 'dass-21', sigla: 'DASS-21', tema: 'Humor e ansiedade', minutos: 5,
+    foto: 'conversa', alt: 'Duas pessoas conversando em um consultório claro',
     titulo: 'Teste de estresse, ansiedade e depressão (DASS-21)',
     chamada: 'É estresse, ansiedade ou desânimo? Veja os três de uma vez.',
     subtitulo: '21 perguntas de um questionário científico usado no mundo todo. O resultado separa as três áreas.',

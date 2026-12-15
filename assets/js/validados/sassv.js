@@ -13,6 +13,7 @@
 
   CM.validado({
     id: 'sas-sv', sigla: 'SAS-SV', tema: 'Celular', minutos: 2,
+    foto: 'sofa', alt: 'Mulher sentada no sofá, mexendo no celular',
     titulo: 'Teste de uso do celular (SAS-SV)',
     chamada: 'Você pega o celular sem perceber?',
     subtitulo: '10 frases de uma escala científica internacional para entender a sua relação com o celular.',

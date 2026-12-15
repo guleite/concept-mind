@@ -18,6 +18,7 @@
 
   CM.validado({
     id: 'phq-9', sigla: 'PHQ-9', tema: 'Humor e ansiedade', minutos: 3, itensTexto: '9 perguntas e 1 pergunta final',
+    foto: 'varanda-cel', alt: 'Homem sentado em uma varanda de madeira, com uma xícara, de frente para um jardim',
     titulo: 'Teste de sintomas de depressão (PHQ-9)',
     chamada: 'Como andam seu ânimo e sua energia?',
     subtitulo: '9 perguntas usadas por profissionais de saúde no mundo todo para rastrear sintomas de depressão. Resultado na hora.',

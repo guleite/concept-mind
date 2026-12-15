@@ -15,6 +15,7 @@
 
   CM.validado({
     id: 'gad-7', sigla: 'GAD-7', tema: 'Humor e ansiedade', minutos: 3,
+    foto: 'topo-cel', alt: 'Jardim zen com areia rastelada em círculos em volta de uma pedra',
     titulo: 'Teste de sintomas de ansiedade (GAD-7)',
     chamada: 'Sua cabeça não desliga?',
     subtitulo: '7 perguntas usadas por profissionais de saúde no mundo todo para rastrear sintomas de ansiedade. Resultado na hora.',

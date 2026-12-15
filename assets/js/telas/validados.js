@@ -403,12 +403,10 @@
 
   /* cartões da página inicial, agrupados por tema */
   CM.vCartoes = function () {
-    var temas = [];
-    CM.validados.forEach(function (av) { if (temas.indexOf(av.tema) < 0) { temas.push(av.tema); } });
-    return temas.map(function (t) {
-      return '<div class="v-tema"><h3>' + t + '</h3><div class="v-cards">' + CM.validados.filter(function (av) { return av.tema === t; }).map(function (av) {
-        return '<a class="v-card" href="' + url(av) + '"><span class="v-card-s">' + av.sigla + '</span><span class="v-card-n">' + av.chamada + '</span><span class="v-card-d">' + av.minutos + ' minutos · resultado grátis</span></a>';
-      }).join('') + '</div></div>';
-    }).join('');
+    return '<div class="cards">' + CM.validados.map(function (av) {
+      return '<a class="card" href="' + url(av) + '"><span class="card-f"><img src="assets/img/' + av.foto + '.webp" width="1100" height="1370" alt="' + av.alt + '" loading="lazy"></span>' +
+        '<span class="card-t"><span class="card-n">' + av.titulo + '</span><span class="card-p">' + av.chamada + '</span><span class="card-d">' + (av.itensTexto || av.itens.length + ' perguntas') + ', ' + av.minutos + ' minutos, resultado grátis</span><span class="btn btn-v">Ver este teste</span></span></a>';
+    }).join('') + '</div>';
   };
+
 })(window.CM);
