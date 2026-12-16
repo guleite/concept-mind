@@ -12,19 +12,18 @@
 
   CM.telas.termos = function () {
     return { titulo: 'Termos de uso', html: pagina('Termos de uso', [
-      ['Quem somos', ['[Razão social], CNPJ [número], [endereço completo], e-mail [e-mail de atendimento]. Respondemos pelo canal de atendimento em até 5 dias.']],
+      ['Quem somos', ['Concept Agência Digital, CNPJ 13.131.897/0001-34, [endereço completo], e-mail [e-mail de atendimento]. Respondemos pelo canal de atendimento em até 5 dias.']],
       ['O que este site faz', ['O site oferece questionários on-line sobre situações do dia a dia. No fim, mostra com que frequência você marcou cada situação.', '<strong>O site não faz diagnóstico, avaliação psicológica, laudo nem relatório psicológico.</strong> O resultado não diz se você tem ou não uma condição de saúde e não substitui a consulta com um profissional de saúde.', 'As frases dos questionários foram escritas pela Concept Mind a partir de escalas científicas citadas em cada questionário. Elas não são as escalas oficiais e não passaram por validação científica. Por isso, o resultado não tem nota de corte nem classificação.']],
       ['Quem pode usar', ['Os questionários de adultos são para pessoas com 18 anos ou mais.', 'O questionário sobre crianças só pode ser respondido pela mãe, pelo pai ou por responsável legal. Não escreva o nome da criança.']],
       ['Em caso de crise', ['O site não atende emergências. Se você precisar conversar agora, ligue 188 (CVV, 24 horas, gratuito). Em emergência, ligue 192 (SAMU).']],
       ['Pagamento', ['[Só se houver cobrança, depois de parecer jurídico.] Antes de pagar, você vê o que está comprando, o preço e a forma de pagamento. Você pode desistir em até 7 dias e receber o valor de volta pelo mesmo meio de pagamento (Código de Defesa do Consumidor, art. 49, e Decreto 7.962/2013).']],
-      ['Créditos', ['As referências científicas usadas como base estão listadas em cada questionário, com autores e links. O uso dessas referências não significa aprovação dos autores ou das instituições.']],
-      ['Responsável técnico', ['[Nome do psicólogo ou médico responsável e número do registro no conselho, se houver.]']]
+      ['Créditos', ['As referências científicas usadas como base estão listadas em cada questionário, com autores e links. O uso dessas referências não significa aprovação dos autores ou das instituições.']]
     ]) };
   };
 
   CM.telas.privacidade = function () {
     return { titulo: 'Política de privacidade', html: pagina('Política de privacidade', [
-      ['Quem cuida dos seus dados', ['Controladora: [razão social], CNPJ [número]. Encarregado de dados: [nome], e-mail [e-mail do encarregado].']],
+      ['Quem cuida dos seus dados', ['Controladora: Concept Agência Digital, CNPJ 13.131.897/0001-34. Encarregado de dados: [nome], e-mail [e-mail do encarregado].']],
       ['O que fica só no seu navegador', ['As suas respostas e as contagens do resumo ficam guardadas só nesta aba do navegador. Elas somem quando você fecha a aba. A Concept Mind não recebe as suas respostas.']],
       ['O que a Concept Mind recebe', ['Se você autorizar no fim do questionário: o seu nome, o seu e-mail e qual questionário você respondeu.', 'Mesmo sem as respostas, saber qual questionário você respondeu pode revelar informação sobre saúde. Por isso, a lei trata esse dado como sensível (Lei Geral de Proteção de Dados, art. 5º, II).']],
       ['Para que usamos', ['Para falar com você sobre o resumo das suas respostas. Não usamos esses dados para anúncios, não vendemos e não compartilhamos com outras empresas para obter vantagem econômica (LGPD, art. 11, §4º).']],

@@ -85,3 +85,5 @@
   .v-bl .g-bar .gb-l i { transform: none !important; }
 }
 .v-termos { max-width: 34em; font-size: .875rem; line-height: 1.5; color: var(--tinta-2); margin-top: -4px; } .v-termos a { color: inherit; }
+.v-edu { font-size: .875rem; color: var(--tinta-2); }
+.ref-g.ref-1 { grid-template-columns: 1fr; }

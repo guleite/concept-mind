@@ -12,7 +12,7 @@
   CM.rodapeV = function () {
     var e = CM.emp();
     return '<footer class="rodape"><div class="miolo"><div class="rod-g"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a>' +
-      '<div class="rod-t"><p>' + ph(e.nome + ' · CNPJ ' + e.cnpj + ' · Responsável técnica: ' + e.rt + ', psicóloga, CRP ' + e.crp) + '</p><p>Os resultados deste site são para autoconhecimento e rastreio e não substituem avaliação profissional. <strong>Precisa conversar agora? CVV <a href="tel:188">188</a>.</strong></p></div>' +
+      '<div class="rod-t"><p>' + ph(e.nome + ' · CNPJ ' + e.cnpj) + '</p><p>Os resultados deste site são para autoconhecimento e rastreio e não substituem avaliação profissional. <strong>Precisa conversar agora? CVV <a href="tel:188">188</a>.</strong></p></div>' +
       '<nav class="rod-n" aria-label="Rodapé"><a href="#/privacidade">Política de Privacidade</a><a href="#/termos">Termos de Uso</a><a href="#/como-funcionam">Como nossos testes funcionam</a>' + CM.botaoCalmo() + '</nav></div>' +
       '<p class="rod-p">Protótipo para validação interna. Pagamentos são simulados. Campos entre colchetes ainda precisam ser preenchidos pela empresa.</p></div></footer>';
   };
@@ -62,16 +62,16 @@
   CM.telas['v-pagina'] = function (ctx) {
     var av = ctx.av, e = CM.emp();
     var html = CM.cabecalho() + '<main id="conteudo" class="vp">' +
-      '<section class="vp-a"><div class="miolo vp-g"><div class="vp-t">' + selo() + '<p class="vp-tema">' + av.tema + '</p><h1>' + av.titulo + '</h1><p class="vp-ch">' + av.chamada + '</p><p class="vp-sub">' + av.subtitulo + '</p>' +
+      '<section class="vp-a"><div class="miolo vp-g"><div class="vp-t"><p class="vp-tema">' + av.tema + '</p><h1>' + av.titulo + '</h1><p class="vp-ch">' + av.chamada + '</p><p class="vp-sub">' + av.subtitulo + '</p>' +
       '<a class="btn btn-g v-ir" href="' + url(av, 'inicio') + '">' + av.botao + '</a>' +
       '<p class="v-termos">' + ph('Ao começar, você declara ter 18 anos ou mais e concorda que a ' + e.nome + ', CNPJ ' + e.cnpj + ', use suas respostas, que são dados sobre sua saúde, para gerar seu resultado e seu relatório. Seu e-mail, o teste, o resultado e a data ficam guardados por 12 meses, para você comparar quando refizer. Esses dados não são vendidos nem usados para publicidade de terceiros. Para pedir a exclusão, escreva para ' + e.email + '. ') + '<a href="#/privacidade" target="_blank">Política de Privacidade</a>.</p>' +
-      '<ul class="apr-f"><li><strong>' + (av.itensTexto || CM.vVisiveis(av, { r: [], pre: {} }).length + ' perguntas') + '</strong></li><li><strong>' + av.minutos + ' minutos</strong></li><li><strong>Resultado grátis</strong></li></ul></div>' +
+      '<ul class="apr-f"><li><strong>' + (av.itensTexto || CM.vVisiveis(av, { r: [], pre: {} }).length + ' perguntas') + '</strong></li><li><strong>' + av.minutos + ' minutos</strong></li><li><strong>Resultado grátis</strong></li></ul><p class="v-edu">Teste usado para fins educacionais. Não é diagnóstico.</p></div>' +
       '<div class="vp-s"><h2>Esse teste serve para:</h2><ul class="lista lista-g">' + av.serve.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div></section>' +
       '<section class="sec vp-b" data-rev><div class="miolo"><div class="vp-fixo">' +
       '<p><strong>O que é:</strong> ' + av.descricao + '. Leva cerca de ' + av.minutos + ' minutos.</p>' +
       '<p><strong>O que não é:</strong> não é diagnóstico. Só uma avaliação com profissional pode dizer se existe um transtorno.</p>' +
       '<p><strong>Seu resultado:</strong> a faixa sai na hora, de graça. O relatório completo custa R$15.</p>' +
-      '<p><strong>Responsável técnica:</strong> ' + ph(e.rt + ', psicóloga, CRP ' + e.crp) + '.</p></div></div></section>' +
+      '</div></div></section>' +
       '<section class="sec vp-c" data-rev><div class="miolo"><h2>Crédito e fontes</h2>' + creditos(av) + '</div></section></main>' + CM.rodapeV();
     return {
       html: html, titulo: av.titulo,
@@ -305,7 +305,7 @@
     var acao = s.pago ? '<a class="btn btn-g" href="' + url(av, 'relatorio') + '">Abrir o meu relatório</a>' : '<button type="submit" class="btn btn-g">Comprar o relatório</button>';
     var html = CM.cabMinimo('<a class="link" href="' + url(av, 'resultado') + '">Voltar ao resultado</a>') + '<main id="conteudo" class="of">' +
       '<section class="of-a"><div class="miolo of-h"><h1>Relatório completo, R$15</h1><p>' + av.titulo + '</p></div></section>' +
-      '<section class="of-b"><div class="miolo of-g"><div class="of-l"><h2>O que vem no relatório</h2><ul>' + blocosDaOferta(av).map(function (b) { return '<li>' + CM.pedrinha(1.4) + '<div><h3>' + b + '</h3></div></li>'; }).join('') + '</ul><p>Página gerada na hora a partir dos textos revisados pela responsável técnica, com botão para baixar em PDF.</p></div>' +
+      '<section class="of-b"><div class="miolo of-g"><div class="of-l"><h2>O que vem no relatório</h2><ul>' + blocosDaOferta(av).map(function (b) { return '<li>' + CM.pedrinha(1.4) + '<div><h3>' + b + '</h3></div></li>'; }).join('') + '</ul><p>Página gerada na hora, com botão para baixar em PDF.</p></div>' +
       '<form class="caixa v-of" novalidate aria-labelledby="h-px"><h2 id="h-px">Relatório completo</h2><p class="preco"><span>R$</span>15<span>,00</span></p><p>Você paga uma vez. Não é assinatura.</p>' +
       (s.pago ? '' : '<div class="dd-c"><label for="of-em">E-mail para receber o relatório</label><input id="of-em" name="email" type="email" autocomplete="email" maxlength="120" value="' + CM.esc(s.email || c.email || '') + '" aria-describedby="of-ee"><p class="dd-e" id="of-ee" hidden></p></div>') +
       acao + '<p class="cx-n">' + ph(V.reembolso(e)) + '</p></form></div></section></main>' + CM.rodapeV();
@@ -377,7 +377,7 @@
   CM.telas['como-funcionam'] = function () {
     var e = CM.emp();
     var html = CM.cabecalho() + '<main id="conteudo" class="vp"><section class="vp-a"><div class="miolo vp-cf"><h1>Como nossos testes funcionam</h1><p class="vp-sub">' + ph(V.comoFunciona(e)) + '</p>' +
-      '<div class="ref-g">' + CM.validados.map(function (av) { return '<details class="ref-a"><summary><h3>' + av.sigla + '</h3></summary><div class="ref-ab" data-norev>' + creditos(av) + '</div></details>'; }).join('') + '</div></div></section></main>' + CM.rodapeV();
+      '<div class="ref-g ref-1">' + CM.validados.map(function (av) { return '<details class="ref-a"><summary><h3>' + av.sigla + '</h3></summary><div class="ref-ab" data-norev>' + creditos(av) + '</div></details>'; }).join('') + '</div></div></section></main>' + CM.rodapeV();
     return { html: html, titulo: 'Como nossos testes funcionam' };
   };
 

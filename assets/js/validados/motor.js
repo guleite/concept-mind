@@ -32,13 +32,13 @@ window.CM = window.CM || {};
       confianca: 'Leve este relatório para o profissional que você já conhece.'
     },
     reembolso: function (e) { return 'Se não ficar satisfeita(o), peça o reembolso em até 7 dias pelo e-mail ' + e.email + '. Devolvemos o valor integral, sem perguntas.'; },
-    comoFunciona: function (e) { return 'Nossos testes são questionários científicos publicados por pesquisadores, de uso livre, com correção e pontos de corte oficiais. Eles indicam se vale procurar avaliação, mas não fazem diagnóstico. Todos os textos são revisados pela responsável técnica, ' + e.rt + ', CRP ' + e.crp + '.'; }
+    comoFunciona: function (e) { return 'Nossos testes são questionários científicos publicados por pesquisadores, de uso livre, com correção e pontos de corte oficiais. Eles indicam se vale procurar avaliação, mas não fazem diagnóstico.'; }
   };
 
   /* dados da empresa: preencher em config.js (CM.empresa). Entre colchetes até lá. */
   CM.emp = function () {
     var e = CM.empresa || {};
-    return { nome: e.nome || '[Empresa]', cnpj: e.cnpj || '[número]', rt: e.rt || '[Nome]', crp: e.crp || '[número]', email: e.email || '[e-mail]' };
+    return { nome: e.nome || '[Empresa]', cnpj: e.cnpj || '[número]', email: e.email || '[e-mail]' };
   };
 
   /* ---- números ---- */
