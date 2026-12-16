@@ -1,5 +1,5 @@
 /* Telas dos testes validados, no fluxo da aba "Comece aqui" da especificação v1:
-   página do teste → consentimento e idade → instrução → perguntas → (tela de apoio) →
+   página do teste (com o aviso de termos e idade) → instrução → perguntas → (tela de apoio) →
    resultado grátis → e-mail → oferta → pagamento → relatório (12 blocos) → próximo passo. */
 (function (CM) {
   'use strict';
@@ -63,7 +63,8 @@
     var av = ctx.av, e = CM.emp();
     var html = CM.cabecalho() + '<main id="conteudo" class="vp">' +
       '<section class="vp-a"><div class="miolo vp-g"><div class="vp-t">' + selo() + '<p class="vp-tema">' + av.tema + '</p><h1>' + av.titulo + '</h1><p class="vp-ch">' + av.chamada + '</p><p class="vp-sub">' + av.subtitulo + '</p>' +
-      '<a class="btn btn-g" href="' + url(av, 'consentimento') + '">' + av.botao + '</a>' +
+      '<a class="btn btn-g v-ir" href="' + url(av, 'inicio') + '">' + av.botao + '</a>' +
+      '<p class="v-termos">' + ph('Ao começar, você declara ter 18 anos ou mais e concorda que a ' + e.nome + ', CNPJ ' + e.cnpj + ', use suas respostas, que são dados sobre sua saúde, para gerar seu resultado e seu relatório. Seu e-mail, o teste, o resultado e a data ficam guardados por 12 meses, para você comparar quando refizer. Esses dados não são vendidos nem usados para publicidade de terceiros. Para pedir a exclusão, escreva para ' + e.email + '. ') + '<a href="#/privacidade" target="_blank">Política de Privacidade</a>.</p>' +
       '<ul class="apr-f"><li><strong>' + (av.itensTexto || CM.vVisiveis(av, { r: [], pre: {} }).length + ' perguntas') + '</strong></li><li><strong>' + av.minutos + ' minutos</strong></li><li><strong>Resultado grátis</strong></li></ul></div>' +
       '<div class="vp-s"><h2>Esse teste serve para:</h2><ul class="lista lista-g">' + av.serve.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div></section>' +
       '<section class="sec vp-b" data-rev><div class="miolo"><div class="vp-fixo">' +
@@ -72,44 +73,23 @@
       '<p><strong>Seu resultado:</strong> a faixa sai na hora, de graça. O relatório completo custa R$15.</p>' +
       '<p><strong>Responsável técnica:</strong> ' + ph(e.rt + ', psicóloga, CRP ' + e.crp) + '.</p></div></div></section>' +
       '<section class="sec vp-c" data-rev><div class="miolo"><h2>Crédito e fontes</h2>' + creditos(av) + '</div></section></main>' + CM.rodapeV();
-    return { html: html, titulo: av.titulo };
+    return {
+      html: html, titulo: av.titulo,
+      ligar: function (app) {
+        CM.$('.v-ir', app).addEventListener('click', function () {
+          var s = CM.vSessao(av), c = s.consent || {}, agora = new Date().toISOString();
+          /* aceite por ação: quem clica em começar declara a idade e aceita o uso dos dados */
+          s.consent = { dados: c.dados || agora, idade: c.idade || agora, forma: 'aviso na página do teste', marketing: c.marketing || null };
+          CM.salvar(av.id);
+        });
+      }
+    };
   };
   function creditos(av) {
     return '<p class="v-cred' + (av.creditoPendente ? ' v-pend' : '') + '">' + ph(av.credito) + '</p><ul class="v-fontes">' + av.fontes.map(function (f) {
       return '<li>' + (f.u ? '<a href="' + f.u + '" target="_blank" rel="noopener">' + f.t + '<span class="so-voz">, abre em outra aba</span></a>' : f.t) + '</li>';
     }).join('') + '</ul>';
   }
-
-  /* ---- 2 e 3. consentimento e idade ---- */
-  CM.telas['v-consentimento'] = function (ctx) {
-    var av = ctx.av, e = CM.emp(), s = CM.vSessao(av), c = s.consent || {};
-    var ERR = { dados: 'Sem esta autorização, o teste não começa.', idade: 'O teste é só para quem tem 18 anos ou mais.' };
-    function marca(id, txt, ok) {
-      return '<div class="dd-k"><label class="dd-m"><input type="checkbox" name="' + id + '"' + (ok ? ' checked' : '') + ' aria-describedby="er-' + id + '"><span class="dd-p">' + CM.pedrinha(id === 'dados' ? 1.4 : id === 'idade' ? 3 : 5) + '</span><span>' + txt + '</span></label><p class="dd-e" id="er-' + id + '" hidden></p></div>';
-    }
-    var html = '<div class="qz"><header class="qz-cab"><a class="marca" href="#/" aria-label="Concept Mind, página inicial">' + CM.logo() + '</a><p class="qz-nome">' + av.sigla + '</p><div class="cab-dir">' + CM.botaoCalmo() + '<a class="link" href="' + url(av) + '">Voltar</a></div></header>' +
-      '<main id="conteudo" class="qz-m"><form class="dd v-cons" novalidate><h1>Antes de começar</h1>' +
-      marca('dados', ph('Concordo que a ' + e.nome + ', CNPJ ' + e.cnpj + ', use minhas respostas, que são dados sobre minha saúde, para gerar meu resultado e meu relatório. Ficam guardados meu e-mail, o teste, o resultado e a data, por 12 meses, para eu comparar quando refizer. Esses dados não são vendidos nem usados para publicidade de terceiros. Posso pedir a exclusão a qualquer momento em ' + e.email + '. Li a ') + '<a href="#/privacidade" target="_blank">Política de Privacidade</a>.', !!c.dados) +
-      marca('idade', 'Tenho 18 anos ou mais.', !!c.idade) +
-      marca('marketing', 'Quero receber e-mails com conteúdos e novidades. (Opcional.)', !!c.marketing) +
-      '<button type="submit" class="btn btn-g">Continuar</button></form></main></div>';
-    return {
-      html: html, titulo: 'Antes de começar, ' + av.sigla,
-      ligar: function (app) {
-        var f = CM.$('.v-cons', app);
-        function erro(id, ver) { var p = CM.$('#er-' + id, f); p.hidden = !ver; p.textContent = ver ? ERR[id] : ''; if (ver) { f.elements[id].setAttribute('aria-invalid', 'true'); } else { f.elements[id].removeAttribute('aria-invalid'); } }
-        f.addEventListener('change', function (ev) { if (ERR[ev.target.name] && ev.target.checked) { erro(ev.target.name, false); } });
-        f.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var ruins = ['dados', 'idade'].filter(function (k) { var r = !f.elements[k].checked; erro(k, r); return r; });
-          if (ruins.length) { f.elements[ruins[0]].focus(); CM.avisar(ruins.map(function (k) { return ERR[k]; }).join(' ')); return; }
-          var agora = new Date().toISOString();
-          s.consent = { dados: c.dados || agora, idade: c.idade || agora, marketing: f.elements.marketing.checked ? (c.marketing || agora) : null };
-          CM.salvar(av.id); CM.irPara(url(av, 'inicio'));
-        });
-      }
-    };
-  };
 
   /* ---- 4. instrução e perguntas iniciais (CBI: trabalha; SAS-SV: sexo) ---- */
   CM.telas['v-inicio'] = function (ctx) {

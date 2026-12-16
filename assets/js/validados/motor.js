@@ -121,8 +121,8 @@ window.CM = window.CM || {};
   /* portões do fluxo: devolve para onde a pessoa precisa ir, ou null se pode ficar */
   CM.vPortao = function (av, tela) {
     var s = CM.vSessao(av), b = '#/teste/' + av.id, ok = s.consent && s.consent.dados && s.consent.idade;
-    if (tela === 'pagina' || tela === 'consentimento') { return null; }
-    if (!ok) { return b + '/consentimento'; }
+    if (tela === 'pagina') { return null; }
+    if (!ok || tela === 'consentimento') { return b; }
     if (tela === 'inicio') { return null; }
     if (!CM.vPreOk(av, s)) { return b + '/inicio'; }
     if (tela === 'perguntas') { return null; }
